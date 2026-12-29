@@ -9,7 +9,7 @@ app.registerExtension({
       window.__PROMPTLINGO__?.destroy?.();
       const controller = new PromptLingoApp(app, api);
       window.__PROMPTLINGO__ = controller;
-      window.PromptLingo = { version: "1.0.0", openSettings: () => controller.openSettings() };
+      window.PromptLingo = { version: "1.0.1", openSettings: () => controller.openSettings() };
       await controller.start();
       console.info("[PromptLingo] 提示词汉化插件已加载，Translation / Templates / Common words ready.");
     } catch (error) {

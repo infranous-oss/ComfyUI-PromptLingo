@@ -8,3 +8,5 @@ CHANGELOG.md
 README.zh-CN.md
 package.json
 .comfyignore
+.gitattributes
+.gitignore

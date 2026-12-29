@@ -45,7 +45,7 @@ export class PromptLingoApp {
     this.templates = [];
     this.phrases = [];
     this.limits = { ...DEFAULT_LIMITS };
-    this.version = "1.0.0";
+    this.version = "1.0.1";
     this.loaded = false;
     this.storeError = null;
     this.targets = new Map();

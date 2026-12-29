@@ -1,6 +1,6 @@
 {
   "name": "comfyui-promptlingo",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": false,
   "type": "module",
   "description": "One-click prompt translation, AI prompt rewriting, templates and a customizable prompt vocabulary for ComfyUI.",

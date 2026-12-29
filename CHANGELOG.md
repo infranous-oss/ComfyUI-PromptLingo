@@ -2,6 +2,15 @@
 
 All notable changes to PromptLingo are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and releases use semantic versioning.
 
+## [1.0.1] - 2026-12-29
+
+### Changed
+
+- Chinese is now the primary documentation language, with the English guide kept as a secondary translation.
+- Rebuilt README and Registry banners around two core benefits with a zoomed-in product crop.
+- Registry listing now uses a Chinese display name, Chinese description and Chinese search keywords so users can discover it with terms such as `提示词翻译`, `中文提示词`, `AI改写` and `提示词词库`.
+- Trimmed development-only Git metadata from the Registry archive.
+
 ## [1.0.0] - 2026-12-28
 
 ### Added

@@ -1,12 +1,27 @@
 [project]
 name = "promptlingo"
-version = "1.0.0"
-description = "One-click prompt translation, AI instruction-driven prompt rewriting, templates, and a customizable prompt vocabulary for ComfyUI."
+version = "1.0.1"
+description = "ComfyUI 中文提示词插件 PromptLingo：提示词翻译、AI改写、润色扩写、提示词模板、210 条分类提示词词库，支持 DeepSeek、OpenAI、Gemini、Ollama 等 API。"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
 dependencies = []
 classifiers = [
     "Operating System :: OS Independent",
+]
+keywords = [
+    "comfyui",
+    "comfyui插件",
+    "comfyui节点",
+    "中文提示词",
+    "提示词翻译",
+    "提示词助手",
+    "提示词插件",
+    "提示词词库",
+    "提示词模板",
+    "AI改写",
+    "润色扩写",
+    "图像生成",
+    "视频生成",
 ]
 
 [project.urls]
@@ -17,6 +32,6 @@ Changelog = "https://github.com/infranous-oss/ComfyUI-PromptLingo/blob/main/CHAN
 
 [tool.comfy]
 PublisherId = "infranous"
-DisplayName = "PromptLingo"
+DisplayName = "PromptLingo 提示词助手"
 Icon = "https://raw.githubusercontent.com/infranous-oss/ComfyUI-PromptLingo/main/docs/assets/icon.png"
 Banner = "https://raw.githubusercontent.com/infranous-oss/ComfyUI-PromptLingo/main/docs/assets/registry-banner.png"

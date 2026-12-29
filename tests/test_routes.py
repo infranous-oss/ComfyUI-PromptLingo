@@ -63,7 +63,7 @@ class RoutesTests(unittest.IsolatedAsyncioTestCase):
         status, data, headers = await self.json("GET", "/promptlingo/bootstrap")
         self.assertEqual(status, 200)
         self.assertTrue(data["ok"])
-        self.assertEqual(data["version"], "1.0.0")
+        self.assertEqual(data["version"], "1.0.1")
         self.assertEqual(len(data["providers"]), 11)
         self.assertEqual(data["settings"]["active"], "deepseek")
         self.assertEqual(data["settings"]["default_target"], "en_tags")
