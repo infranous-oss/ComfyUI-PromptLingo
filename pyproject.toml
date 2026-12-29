@@ -1,0 +1,22 @@
+[project]
+name = "promptlingo"
+version = "1.0.0"
+description = "One-click prompt translation, AI instruction-driven prompt rewriting, templates, and a customizable prompt vocabulary for ComfyUI."
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = []
+classifiers = [
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Repository = "https://github.com/infranous-oss/ComfyUI-PromptLingo"
+Documentation = "https://github.com/infranous-oss/ComfyUI-PromptLingo#readme"
+"Bug Tracker" = "https://github.com/infranous-oss/ComfyUI-PromptLingo/issues"
+Changelog = "https://github.com/infranous-oss/ComfyUI-PromptLingo/blob/main/CHANGELOG.md"
+
+[tool.comfy]
+PublisherId = "infranous-oss"
+DisplayName = "PromptLingo"
+Icon = "https://raw.githubusercontent.com/infranous-oss/ComfyUI-PromptLingo/main/docs/assets/icon.png"
+Banner = "https://raw.githubusercontent.com/infranous-oss/ComfyUI-PromptLingo/main/docs/assets/registry-banner.png"

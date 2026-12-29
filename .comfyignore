@@ -1,0 +1,10 @@
+# Registry archive: ship runtime code, license and primary documentation only.
+.github/
+tests/
+docs/
+CONTRIBUTING.md
+SECURITY.md
+CHANGELOG.md
+README.zh-CN.md
+package.json
+.comfyignore
