@@ -16,7 +16,7 @@ Documentation = "https://github.com/infranous-oss/ComfyUI-PromptLingo#readme"
 Changelog = "https://github.com/infranous-oss/ComfyUI-PromptLingo/blob/main/CHANGELOG.md"
 
 [tool.comfy]
-PublisherId = "infranous-oss"
+PublisherId = "infranous"
 DisplayName = "PromptLingo"
 Icon = "https://raw.githubusercontent.com/infranous-oss/ComfyUI-PromptLingo/main/docs/assets/icon.png"
 Banner = "https://raw.githubusercontent.com/infranous-oss/ComfyUI-PromptLingo/main/docs/assets/registry-banner.png"
