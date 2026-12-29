@@ -1,0 +1,84 @@
+name: Bug report
+description: Report a reproducible problem with PromptLingo.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. **Never paste API keys, authorization headers, or private prompt data.**
+  - type: input
+    id: version
+    attributes:
+      label: PromptLingo version
+      placeholder: v1.0.0
+    validations:
+      required: true
+  - type: input
+    id: comfyui
+    attributes:
+      label: ComfyUI and frontend versions
+      placeholder: ComfyUI 0.42.1 / comfyui-frontend-package 1.55.18
+    validations:
+      required: true
+  - type: dropdown
+    id: renderer
+    attributes:
+      label: Node renderer
+      options:
+        - Vue nodes (Comfy.VueNodes.Enabled = true)
+        - Classic canvas
+        - Both
+        - Not sure
+    validations:
+      required: true
+  - type: dropdown
+    id: provider
+    attributes:
+      label: Provider preset
+      options:
+        - DeepSeek
+        - OpenAI
+        - Google Gemini
+        - Anthropic Claude
+        - Alibaba DashScope / Qwen
+        - SiliconFlow
+        - Moonshot Kimi
+        - Zhipu GLM
+        - OpenRouter
+        - Ollama
+        - Custom OpenAI-compatible service
+        - Not provider-specific
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Sanitized logs or screenshots
+      description: Remove keys, tokens, private endpoints and personal paths first.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I removed API keys, tokens and private data from this report and any attachments.
+          required: true
+        - label: I searched existing issues for a duplicate.
+          required: true

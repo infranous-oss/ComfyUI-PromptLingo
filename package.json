@@ -1,0 +1,33 @@
+{
+  "name": "comfyui-promptlingo",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "One-click prompt translation, AI prompt rewriting, templates and a customizable prompt vocabulary for ComfyUI.",
+  "license": "MIT",
+  "keywords": [
+    "comfyui",
+    "comfyui-custom-node",
+    "prompt-engineering",
+    "translation",
+    "ai-rewrite",
+    "stable-diffusion",
+    "flux",
+    "qwen-image"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/infranous-oss/ComfyUI-PromptLingo.git"
+  },
+  "homepage": "https://github.com/infranous-oss/ComfyUI-PromptLingo#readme",
+  "bugs": {
+    "url": "https://github.com/infranous-oss/ComfyUI-PromptLingo/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/js/*.test.mjs",
+    "check": "node --check web/index.js && node --check web/lib/app.js && node --check web/lib/aiEdit.js && node --check web/lib/panel.js && node --check web/lib/settings.js"
+  }
+}

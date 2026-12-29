@@ -1,0 +1,43 @@
+name: Feature request
+description: Suggest a focused improvement for PromptLingo.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe your ComfyUI prompt workflow and where it slows down or feels awkward.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: A concrete interaction or result you would expect.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Translation
+        - AI prompt rewriting
+        - Prompt terms / starter vocabulary
+        - Templates
+        - API providers / settings
+        - Appearance / layout
+        - Documentation / developer experience
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I would be willing to help test or implement this.

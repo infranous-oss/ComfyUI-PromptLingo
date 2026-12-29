@@ -1,0 +1,2 @@
+# PromptLingo has no extra Python or JavaScript dependencies.
+# It uses aiohttp (already part of ComfyUI) and the Python standard library.

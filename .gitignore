@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+node_modules/
+.dev/
+promptlingo_data/
+*.tmp
+.DS_Store
+.idea/
+.vscode/
+*.log
+.coverage
+coverage/
+dist/
