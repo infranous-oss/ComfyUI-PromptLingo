@@ -1,215 +1,261 @@
-<div align="center">
-  <img src="docs/assets/banner.png" alt="PromptLingo — Translate. Rewrite. Reuse. The native-feeling prompt copilot for ComfyUI." width="100%" />
-  <h1>PromptLingo</h1>
-  <p><strong>One-click prompt translation, instruction-driven AI rewriting, and a reusable prompt vocabulary — built into ComfyUI.</strong></p>
-  <p>
-    <a href="https://github.com/infranous-oss/ComfyUI-PromptLingo/stargazers"><img src="https://img.shields.io/github/stars/infranous-oss/ComfyUI-PromptLingo?style=flat-square&amp;logo=github&amp;label=Stars&amp;color=4d9fff" alt="GitHub stars" /></a>
-    <a href="https://github.com/infranous-oss/ComfyUI-PromptLingo/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/infranous-oss/ComfyUI-PromptLingo/ci.yml?branch=main&amp;style=flat-square&amp;label=CI" alt="CI status" /></a>
-    <a href="https://github.com/infranous-oss/ComfyUI-PromptLingo/releases"><img src="https://img.shields.io/github/v/release/infranous-oss/ComfyUI-PromptLingo?style=flat-square&amp;label=release" alt="Latest release" /></a>
-    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-2f8df0?style=flat-square" alt="MIT license" /></a>
-    <img src="https://img.shields.io/badge/ComfyUI-0.42.1%20verified-4d9fff?style=flat-square" alt="Verified with ComfyUI 0.42.1" />
-  </p>
-  <p><a href="README.zh-CN.md">简体中文</a> · <b>English</b></p>
-</div>
+<p align="right"><b>简体中文</b> · <a href="README.en.md">English</a></p>
 
-PromptLingo is a local-first ComfyUI custom node for people who think in Chinese and generate with English prompts. It stays out of your way: write naturally in the prompt box, click **翻译** once, and keep creating. Need something smarter? Tell **AI 修改** what to change. Want to build your own prompt language? The built-in 210-term starter vocabulary is fully editable and yours to extend.
+# PromptLingo · ComfyUI 提示词扩展
 
-No build step. No extra Python packages. No API key in the browser.
+在 ComfyUI 的提示词输入框里写中文，点右上角灰色的 **翻译** 就会直接按你设定的默认目标翻译并替换原文。紧挨着的是 **AI 修改**，点开后输入一句要求，AI 会直接重写当前提示词。最右侧的 **三条横线菜单图标** 用来展开扩展面板：模板、预置且可自由编辑的提示词词条，以及 API 设置。
 
-## Why PromptLingo feels different
+![提示词右上角的翻译、AI 修改与三横线按钮](docs/screenshots/quick-translate.png)
 
-- **Truly one click.** No translation menu, no copy-paste round trip. Click **翻译** → see **译中** while it works → your prompt is replaced in place and synced to the ComfyUI node. Undo is one click away.
-- **AI editing where you type.** Click **AI 修改**, write an instruction such as “turn the scene into a rainy night, add neon reflections, keep the cat and composition”, and get the complete rewritten prompt directly in the same box.
-- **A head start, not an empty box.** First launch seeds **210 curated term → expression pairs across 14 categories** — all editable, recategorizable and permanently deletable.
-- **Your words, your tags.** Create categories such as `动物`, `画质`, or `my-style`. Filter chips are generated from the labels you actually use.
-- **Insert-only prompt terms.** Clicking a saved term inserts only its expression at the caret. Keep the menu open and click several terms in a row; PromptLingo adds the commas.
-- **Bring your own model.** Eleven provider presets cover OpenAI-compatible services, Anthropic Messages and Gemini `generateContent`. Swap endpoints and model names without touching code.
-- **Built for real ComfyUI workflows.** Works with both classic canvas nodes and the Vue node renderer. Neutral charcoal styling, compact buttons and locally stored credentials keep it feeling native.
+## 功能
 
-## See it in action
+- **点一次就翻译**：每个可编辑的多行提示词输入框右上角都有灰色「翻译」，点一次立即翻译，不需要再选语言。按钮变为「译中」，完成后替换原文并同步 ComfyUI 节点，可撤销。
+- **AI 按指令修改提示词**：在「翻译」右侧点击灰色「AI 修改」，输入自然语言要求，例如“把场景改成雨夜，增加地面霓虹灯倒影，保留人物和构图”。AI 返回完整修改后的提示词并直接替换当前输入，支持撤销、错误重试和并发修改保护。
+- **三横线扩展入口**：最右侧的图标按钮展开独立面板，包含 **模板 / 提示词 / API 设置** 三个栏目；ComfyUI 左侧栏的「扩展」入口也使用三横线图标。
+- **齐全的初始提示词**：首次运行自动预置 **210 条“一词一表达”** 英文提示词，覆盖 14 个常用分类；全部是真正写入你本地词库的词条，可像自己添加的词条一样编辑、改标签或删除，不会每次启动重新塞回来。
+- **分类标签可自造**：初始词条带有 14 个分类标签，添加或编辑时仍可自由填写新标签；已有标签会变成筛选胶囊，可组合搜索和筛选，未填标签的词条归入「未分类」。
+- **提示词只负责插入**：词条没有「使用并替换整段」操作。点击词条或 `＋` 只会把对应表达插入到光标/选区位置；编辑、删除和二次确认删除都在词条行内完成。
+- **固定表达参考**：翻译成英文时，只要原文出现你保存的词或短语，后端会把命中的表达交给模型作为固定译法；未出现的词条不会发送。翻译成其他语言时不会强制夹入英文。
+- **提示词模板**：如果确实要保存整段提示词，用独立的「模板」栏目；支持命名、分类、搜索、编辑、删除、整段应用和光标处插入，与“一词一表达”的提示词词条分开。
+- **可配置 API 与默认目标**：内置 DeepSeek、OpenAI、Google Gemini、Anthropic Claude、通义千问、硅基流动、Kimi、智谱 GLM、OpenRouter、Ollama 和自定义 OpenAI 兼容服务。
+- **克制的 ComfyUI 原生风格**：炭灰底色、细边框、紧凑圆角；提示词上的「翻译」「AI 修改」和三横线按钮使用同一种灰色。
 
-### Prompt controls that sit exactly where you need them
+## 界面预览
 
-![PromptLingo buttons on ComfyUI prompt nodes](docs/screenshots/quick-translate.png)
+三横线按钮展开三个栏目。下面是首次运行预置的完整词库与分类筛选：
 
-Every editable multiline prompt box gets three quiet gray controls at the top-right: **翻译**, **AI 修改**, and a three-line menu button.
+![扩展中的个人提示词](docs/screenshots/extension-prompts.png)
 
-### Ask AI to rewrite the prompt
+「AI 修改」弹出轻量指令窗口，会显示当前目标、当前提示词预览和正在使用的模型：
 
-![AI prompt editing panel in ComfyUI](docs/screenshots/ai-edit.png)
+![AI 修改提示词](docs/screenshots/ai-edit.png)
 
-The AI editor shows the target input, active provider and current prompt. Submit with the button or `Ctrl + Enter`. Only the final revised prompt replaces the input; explanations and markdown fences are stripped. If you edit the box while the request is in flight, PromptLingo shows a conflict dialog instead of overwriting your new text.
+设置窗口同时管理 API 服务、密钥、超时和翻译默认目标：
 
-### Expand a personal prompt workspace
+![API 服务设置](docs/screenshots/settings.png)
 
-![Categorized starter prompt vocabulary](docs/screenshots/extension-prompts.png)
+## 安装
 
-The three-line button opens **Templates**, **Prompt terms**, and **API Settings**. Long lists scroll inside the panel without jumping back to the top. The ComfyUI sidebar exposes the same workspace with a target-input selector.
+插件没有额外的 Python 或 npm 依赖，使用 ComfyUI 自带的 `aiohttp` 和 Python 标准库。
 
-### Configure providers without exposing keys to the page
+1. 把整个项目目录放到 ComfyUI 的 `custom_nodes` 下，并命名为 `ComfyUI-PromptLingo`（目录名也可用其他不含空格的名称）：
 
-![API settings dialog](docs/screenshots/settings.png)
+   ```text
+   ComfyUI/
+   └─ custom_nodes/
+      └─ ComfyUI-PromptLingo/
+         ├─ __init__.py
+         ├─ promptlingo/
+         ├─ web/
+         └─ …
+   ```
 
-Choose a provider, edit its endpoint and model, save a write-only API key, set request timeout and pick the default target for **翻译**. Keys stay in the local Python backend and are sent only to the service you selected.
+   本机工作区已经以目录联接方式挂到当前 Comfy Desktop 的 `custom_nodes/ComfyUI-PromptLingo`。
+2. 完全重启 ComfyUI（只刷新网页不会重新加载 Python 自定义节点），然后刷新浏览器页面。
+3. 打开含提示词节点的正常文生图工作流，例如「CLIP文本编码」。输入框右上角会出现同为灰色的「翻译」与三横线菜单按钮，左侧栏会出现带三横线图标的「扩展」。
 
-## Quick start
+已验证环境：Windows、ComfyUI 0.42.1、comfyui-frontend-package 1.55.18，经典画布与 `Comfy.VueNodes.Enabled = true` 两种模式。
 
-**Requirements:** ComfyUI. Verified on Windows with ComfyUI `0.42.1` and `comfyui-frontend-package 1.55.18`. The project uses only Python's standard library on the server and `aiohttp`, which ships with ComfyUI.
+## 使用
 
-```bash
-cd ComfyUI/custom_nodes
-git clone https://github.com/infranous-oss/ComfyUI-PromptLingo.git
-```
+### 1. 配置 API 服务、密钥与默认目标
 
-Fully restart ComfyUI and refresh the browser. Open a workflow containing a normal prompt node such as `CLIPTextEncode`:
+第一次直接点「翻译」时，如果尚未配置必填密钥，会提示原因并直接打开 **API 服务设置**。以后可通过三横线菜单里的 **API 设置**、面板右上角齿轮或顶部服务状态胶囊重新打开。
 
-1. Click **翻译** (or **AI 修改** / the three-line button) on a prompt box.
-2. When prompted, open API Settings, choose a provider, paste your key and click **Save** or **Test connection**.
-3. Write Chinese in the prompt box and click **翻译** once. Configure a different default target in API Settings whenever you need Japanese, Korean, Chinese, French, German, Spanish, Russian, or natural-language English.
+1. 选择 **API 服务**。若使用中转站、自建网关或其他兼容服务，选「自定义 OpenAI 兼容服务」。
+2. 按需修改 **API 地址** 与 **模型名称**。预置值只是可编辑的起点，服务商更新模型后填写控制台里的当前名称即可。
+3. 填入 **API 密钥**。密钥框是密码输入；保存后只显示类似 `••••••••5678` 的掩码。留空再次保存会保留原密钥，旁边的「清除已保存的密钥」可明确删除。
+4. 选择 **翻译默认目标**。出厂默认是「英文提示词（标签式）」，适合 SD / SDXL / Illustrious；也可改成英文自然语言、日语、韩语、简体中文、法语、德语、西班牙语或俄语。
+5. 点击 **保存设置**，或点击 **测试连接**。测试会先保存当前配置，再实际发送一条短提示词（会产生一次正常的 API 调用），成功后显示模型、耗时和示例译文。
 
-> [!TIP]
-> Testing the connection sends one short real request to your selected provider. Local Ollama users can choose the Ollama preset without an API key.
+各服务分别保存自己的地址、模型和密钥。切换到 OpenAI 时不会把此前保存的 DeepSeek 密钥发过去。
 
-## What each control does
+内置预设（截至 2026 年 12 月的官方接口与模型名；所有字段均可修改）：
 
-| Control | Action |
-| --- | --- |
-| **翻译** | Immediately translates the current prompt into the configured default target and replaces it in place. The label becomes **译中** while working. |
-| **AI 修改** | Opens an instruction editor. Your active model rewrites the whole prompt according to your request. |
-| **☰** | Opens the extension panel: saved templates, your categorized prompt terms, and API Settings. |
-
-Translation, AI editing, template application and term insertion all provide an **Undo** toast. Inline labels are shown in Chinese because the primary workflow starts with Chinese input.
-
-## A starter vocabulary you can actually own
-
-On a fresh install, PromptLingo writes 210 real entries to your local user data — not a read-only hardcoded list. Each is **one Chinese term → one English expression**:
-
-| Category | Terms | Examples |
-| --- | ---: | --- |
-| 人物 · People | 14 | 少女 → `young woman`, 银发 → `silver hair`, 雀斑 → `freckles` |
-| 表情 · Expressions | 14 | 微笑 → `smiling`, 害羞 → `blushing`, 闭眼 → `eyes closed` |
-| 服饰 · Clothing | 14 | 红色长裙 → `red long dress`, 汉服 → `hanfu`, 贝雷帽 → `beret` |
-| 动物 · Animals | 14 | 橘猫 → `orange cat`, 狐狸 → `fox`, 猫头鹰 → `owl` |
-| 光影 · Lighting | 16 | 逆光 → `backlighting`, 黄金时刻 → `golden hour`, 轮廓光 → `rim light` |
-| 色彩 · Color | 14 | 暖色调 → `warm colors`, 莫兰迪色系 → `muted morandi palette` |
-| 构图 · Composition | 15 | 侧脸 → `profile view`, 三分法 → `rule of thirds`, 留白 → `negative space` |
-| 镜头 · Camera | 16 | 广角镜头 → `wide-angle shot`, 浅景深 → `shallow depth of field` |
-| 风格 · Style | 19 | 水彩风格 → `watercolor style`, 厚涂 → `impasto`, 赛博朋克 → `cyberpunk` |
-| 画质 · Quality | 16 | 高细节 → `highly detailed`, 杰作 → `masterpiece`, 电影感 → `cinematic` |
-| 动作 · Action | 14 | 奔跑 → `running`, 弹吉他 → `playing guitar`, 拥抱 → `hugging` |
-| 场景 · Scene | 16 | 窗边 → `at the window`, 雪山 → `snow mountain`, 图书馆 → `library` |
-| 材质 · Material | 14 | 金属质感 → `metallic texture`, 磨砂玻璃 → `frosted glass` |
-| 天气 · Weather | 14 | 晚霞 → `sunset glow`, 星空 → `starry sky`, 极光 → `aurora` |
-
-- **Editable and deletable:** change any expression or tag, or delete an entry with inline confirmation. Deletions are permanent and are not re-added on restart.
-- **Safe upgrades:** existing user entries win when a Chinese term already exists. Missing starter entries are merged in once using a `seed_version` marker.
-- **Only insert:** clicking a term or `＋` inserts its expression at the caret. Existing text stays in place, commas are handled automatically, and the panel stays open for consecutive inserts.
-- **Also a fixed-expression guide:** when translating into English, matching terms are sent to the model as preferred wording. Terms that do not occur in the source are not sent. Other target languages are left alone.
-
-Need full prompt starters instead? Use **Templates** for whole prompts with names, categories, search, inline editing, replacement, and insertion. Prompt terms and templates stay intentionally separate.
-
-## Bring your own API
-
-All operations — **翻译**, **AI 修改**, and connection testing — use the provider selected in API Settings.
-
-| Preset | Protocol | Default base URL | Default model | Key |
+| 服务 | 协议 | 默认 API 地址 | 默认模型 | 密钥 |
 | --- | --- | --- | --- | --- |
-| DeepSeek | OpenAI-compatible | `https://api.deepseek.com` | `deepseek-flash` | Required |
-| OpenAI | OpenAI-compatible | `https://api.openai.com/v1` | `gpt-5.4-mini` | Required |
-| Google Gemini | Native `generateContent` | `https://generativelanguage.googleapis.com/v1beta` | `gemini-3.8-flash` | Required |
-| Anthropic Claude | Native Messages | `https://api.anthropic.com/v1` | `claude-haiku-5-5` | Required |
-| Alibaba DashScope / Qwen | OpenAI-compatible | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus` | Required |
-| SiliconFlow | OpenAI-compatible | `https://api.siliconflow.cn/v1` | `deepseek-ai/DeepSeek-V3.2` | Required |
-| Moonshot Kimi | OpenAI-compatible | `https://api.moonshot.cn/v1` | `kimi-k3.1-pro` | Required |
-| Zhipu GLM | OpenAI-compatible | `https://open.bigmodel.cn/api/paas/v4` | `glm-4.7-flash` | Required |
-| OpenRouter | OpenAI-compatible | `https://openrouter.ai/api/v1` | `openrouter/auto` | Required |
-| Ollama | OpenAI-compatible | `http://127.0.0.1:11434/v1` | `qwen3:8b` | Optional |
-| Custom service | OpenAI-compatible | Your endpoint | Your model | Optional |
+| DeepSeek | OpenAI 兼容 | `https://api.deepseek.com` | `deepseek-flash` | 必填 |
+| OpenAI | OpenAI 兼容 | `https://api.openai.com/v1` | `gpt-5.4-mini` | 必填 |
+| Google Gemini | 原生 `generateContent` | `https://generativelanguage.googleapis.com/v1beta` | `gemini-3.8-flash` | 必填 |
+| Anthropic Claude | 原生 Messages | `https://api.anthropic.com/v1` | `claude-haiku-5-5` | 必填 |
+| 阿里云百炼 · 通义千问 | OpenAI 兼容 | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen-plus` | 必填 |
+| 硅基流动 SiliconFlow | OpenAI 兼容 | `https://api.siliconflow.cn/v1` | `deepseek-ai/DeepSeek-V3.2` | 必填 |
+| 月之暗面 Kimi | OpenAI 兼容 | `https://api.moonshot.cn/v1` | `kimi-k3.1-pro` | 必填 |
+| 智谱 GLM | OpenAI 兼容 | `https://open.bigmodel.cn/api/paas/v4` | `glm-4.7-flash` | 必填 |
+| OpenRouter | OpenAI 兼容 | `https://openrouter.ai/api/v1` | `openrouter/auto` | 必填 |
+| Ollama 本地模型 | OpenAI 兼容 | `http://127.0.0.1:11434/v1` | `qwen3:8b` | 可选 |
+| 自定义服务 | OpenAI 兼容 | 自行填写 | 自行填写 | 可选 |
 
-Preset names are starting points checked in December 2026; every field is editable because providers regularly introduce and retire models. For Ollama, pull the model first (for example `ollama pull qwen3:8b`). Custom endpoints may be a base URL or a full `/chat/completions` URL.
+Ollama 需要先在本机拉取对应模型（例如 `ollama pull qwen3:8b`）。自定义地址既可填基础地址（插件自动追加 `/chat/completions`），也可直接填完整的 `/chat/completions` 地址。
 
-## Privacy and local-first design
+### 2. 点一次「翻译」
 
-By default data is stored under the ComfyUI user directory:
+1. 在提示词输入框里写中文，例如「一只橘猫坐在洒满夕阳的窗台上，温暖的光线，细节丰富」。
+2. 在输入框右上角只点一次 **翻译**。它立即读取该输入框内容，按设置中的默认目标请求 API，不会弹出语言选择菜单。
+3. 翻译期间按钮显示「译中」，完成后译文替换当前输入框，并同步到 ComfyUI 节点与序列化结果；底部提示条提供 **撤销**。
+
+不同的默认目标会改变翻译策略：
+
+- **英文提示词 · 标签式**：逗号分隔的 SD / SDXL / Illustrious 提示词风格。
+- **英文提示词 · 自然语言**：完整、流畅的英文描述，适合 Flux / Qwen-Image 等。
+- 其他语言：对应语言的自然提示词表达；已有英文标签、`<lora:name:0.8>`、权重括号等字面语法会尽量原样保留。
+
+失败时原文不会被修改，按钮恢复为「翻译」。可重试的错误在提示条提供「重试」，配置类错误提供「去设置」；翻译返回前输入框若被继续编辑，会弹出冲突确认窗口，由你选择替换、复制或放弃。
+
+### 3. AI 修改提示词
+
+1. 点击「翻译」与三横线菜单之间的 **AI 修改**。面板会显示目标输入框、当前使用的 API 服务与模型，并自动聚焦到修改要求输入框。
+2. 输入想怎么改，例如：
+   - `把场景改成雨夜，在湿润地面增加霓虹灯倒影，保留橘猫和窗台`
+   - `把光线改得更柔和，增加清晨薄雾，其他内容不变`
+   - `把这段提示词精简到 30 字以内，保留主体、场景和主要风格`
+   - `改成日系动漫风格，同时保留原来的角色动作和构图`
+3. 点击 **开始修改**，或按 `Ctrl + Enter`。提交期间按钮显示「AI 修改中…」，行内「AI 修改」变为「AI中」，当前输入框的「翻译」也会暂时禁用，避免两个请求同时改写。
+4. 完成后整段提示词直接替换为 AI 的修改结果并同步 ComfyUI 节点，底部提示条可 **撤销**。
+
+AI 修改复用你在「API 设置」里已经配置的服务、模型和密钥，不需要单独填写。后端会要求模型只输出完整修改后的提示词：只改指令提到的部分，保留其余内容、原语言与 LoRA / 权重等字面语法，不返回解释或差异文本。
+
+修改失败时面板保持打开，保留你输入的指令，并显示原因；配置类错误会给出「打开 API 设置」入口。关闭设置后仍可继续提交。若 AI 返回前你又手动修改了原提示词，插件不会覆盖新内容，而是显示「AI 修改完成，但输入框已变化」确认框，让你选择替换、复制结果或放弃修改。
+
+### 4. 展开扩展栏目
+
+点「AI 修改」右侧的三横线图标，会在当前输入框附近展开扩展面板。面板会计算上下可用空间，长列表在面板内部滚动，滚动位置保持稳定，不会自动跳回顶部。
+
+| 栏目 | 用途 |
+| --- | --- |
+| **模板** | 保存整段提示词模板，支持搜索、分类、编辑、删除、应用和插入。 |
+| **提示词** | 管理自己的“一词一表达”词条和自定义分类标签；只插入表达，不替换整段输入。 |
+| **API 设置** | 打开服务、密钥、超时和翻译默认目标设置。 |
+
+ComfyUI 左侧栏的「扩展」入口打开同一套面板，并显示「操作对象」下拉框，用来指定插入或写入哪个提示词输入框。
+
+### 5. 使用和管理提示词
+
+「扩展 → 提示词」首次运行会写入 **210 条初始词条**，分为 14 类：
+
+| 分类 | 条数 | 内容包括 |
+| --- | ---: | --- |
+| 人物 | 14 | 少女、少年、长发、短发、银发、蓝眼睛等 |
+| 表情 | 14 | 微笑、大笑、哭泣、害羞、沉思、闭眼等 |
+| 服饰 | 14 | 红色长裙、白色衬衫、汉服、和服、校服、礼帽等 |
+| 动物 | 14 | 橘猫、小猫、白兔、狐狸、鲸鱼、猫头鹰等 |
+| 光影 | 16 | 逆光、柔和光线、黄金时刻、轮廓光、体积光等 |
+| 色彩 | 14 | 暖色调、冷色调、莫兰迪色系、粉彩配色、高对比度等 |
+| 构图 | 15 | 居中构图、对称构图、三分法、留白、引导线、黄金螺旋等 |
+| 镜头 | 16 | 特写、广角镜头、微距镜头、浅景深、低机位、航拍俯视等 |
+| 风格 | 19 | 水彩风格、厚涂、赛博朋克、像素艺术、水墨风格等 |
+| 画质 | 16 | 高细节、杰作、清晰对焦、电影感、胶片质感等 |
+| 动作 | 14 | 奔跑、跳跃、坐着、回头、拥抱、弹吉他等 |
+| 场景 | 16 | 窗边、海边、森林、雪山、咖啡馆、图书馆等 |
+| 材质 | 14 | 金属质感、玻璃质感、木质纹理、大理石纹理、丝绸质感等 |
+| 天气 | 14 | 晴天、下雨、下雪、薄雾、晚霞、星空、极光等 |
+
+全部 210 条都是“一个词或短语 → 一个英文表达”，例如「橘猫 → orange cat」「侧脸 → profile view」「逆光 → backlighting」「浅景深 → shallow depth of field」，不包含整句提示词。
+
+初始词条不是只读素材：它们保存在自己的数据文件中，可以编辑表达、改成新的分类标签，也可以二次确认后删除；删除后下次启动不会自动恢复。已有历史词条的用户升级时，会保留原词条与原有译法，只补充尚未存在的初始词条。
+
+继续添加自己的词条：
+
+1. 在 **词 / 短语** 中填写一个词或短语，例如「橘猫」。
+2. 在 **对应表达** 中填写它对应的表达，例如 `orange cat`。每条只描述一个概念，不要在这里保存整句提示词。
+3. 在 **分类标签** 中填写自己想要的标签，例如「动物」「画质」「我常用」；标签可留空，长度上限 30 字符，不需要从任何固定列表中选择。
+4. 点击 **添加提示词**。之后可以继续用相同或不同标签创建更多词条。
+
+列表与分类：
+
+- 顶部分类胶囊由当前词库实际使用的标签自动生成，例如「全部 / 人物 / 表情 / 光影 / 自定义标签 / 未分类」，每项显示数量；点击某个标签只看该分类。
+- 搜索会同时匹配词、对应表达和分类标签。
+- 编辑词条时可以改词、表达或分类标签；改名后筛选胶囊会按新标签更新。
+- 初始词条和用户词条使用同一套编辑、删除操作。点击垃圾桶图标后，需要在同一行再点一次「确认」才会删除，确认后列表、分类数量和持久化数据都会更新。
+
+插入规则：
+
+- 提示词栏目里的词条 **只有插入**：点击词条主体或 `＋`，只把「对应表达」插入该输入框上次的光标/选区位置，不提供整段「使用」按钮。
+- 空输入时直接插入表达；已有英文内容时自动补 `, `；已有逗号、中文逗号或空白时不重复添加。
+- 插入后扩展面板 **保持打开**，焦点回到提示词输入框并停在刚插入的表达之后；可以继续点第二个、第三个词条，自动用 `, ` 连接。底部提示条始终可点「撤销」恢复本次插入前的内容。
+- 要保存或应用一整段提示词，请到「模板」栏目。
+
+翻译时，这些词条同时充当固定表达表：例如初始词条已有「橘猫 → orange cat」「微笑 → smiling」，原文出现相应词且目标为英文时，后端会把映射发给模型；未出现的词条不会发送。词条只约束英文目标。
+
+### 6. 保存和复用模板
+
+「扩展 → 模板」用于整段提示词：
+
+- **保存当前**：读取当前提示词，填写模板名称、可选分类后保存；保存前可在表单里继续编辑正文。
+- **应用**：用模板完整替换目标输入框，可撤销。
+- **插入**：把模板正文插入当前输入框的光标/选区位置；和词条插入一样，面板保持打开，方便连续插入多个模板。只有整段替换的「应用」会收起面板。
+- **搜索 / 编辑 / 删除**：按名称、分类或正文搜索；删除需要二次确认。
+
+## 数据与隐私
+
+后端默认把数据保存在 ComfyUI 用户目录：
 
 ```text
-<ComfyUI user directory>/promptlingo/
-├─ settings.json    # active provider, endpoints, models, timeout, default target, API keys
-├─ templates.json   # user-saved prompt templates
-└─ phrases.json     # starter + user prompt terms, custom labels, seed_version
+<ComfyUI 用户目录>/promptlingo/
+├─ settings.json    # 当前服务、地址、模型、超时、默认目标与各服务密钥
+├─ templates.json   # 用户保存的整段提示词模板
+└─ phrases.json     # 初始提示词、用户新增词条、分类标签与一次性初始化标记（沿用内部文件名）
 ```
 
-- **Write-only API keys:** after saving, the page and `GET /promptlingo/settings` only receive `has_key` and a masked hint. Keys are never written into workflows, browser storage, or plugin logs.
-- **Backend-only outbound requests:** prompts, instructions and matched terms go from the local Python backend directly to the provider you chose. Redirects are not followed automatically, so credentials cannot be forwarded to another host by a 3xx response.
-- **Plain-text local secret storage:** the backend must restore the key for requests, so `settings.json` stores it as plain text with best-effort `0600` permissions. Protect your ComfyUI data directory and OS account.
-- **Custom data location:** set `PROMPTLINGO_DATA_DIR` to relocate the folder. Configure credentials through the UI and keep `settings.json` out of version control and shared archives.
-- **Use HTTPS in untrusted networks:** PromptLingo inherits ComfyUI's access boundary. Add authentication and TLS at your reverse proxy before exposing ComfyUI publicly.
+- 可用环境变量 `PROMPTLINGO_DATA_DIR` 指定其他目录。全新数据目录中 `templates.json` 为空；`phrases.json` 会在首次加载时写入 210 条初始提示词和 `seed_version` 标记。
+- 设置、模板和词条使用带锁的原子写入，中文以 UTF-8 保存。
+- API 密钥需要后端还原，因此在本机 `settings.json` 中明文保存（支持的环境下尝试设置权限 `0600`）。请保护好 ComfyUI 用户目录与账户。
+- 页面与 `GET /promptlingo/settings` 只包含 `has_key`、`api_key_hint` 等掩码信息。密钥不会写入工作流、浏览器存储或插件日志。
+- 点击「翻译」时，提示词全文及命中的词条由本机后端直接发送给当前选中的服务商。只需本机处理时可选 Ollama。
+- 后端不自动跟随 HTTP 3xx，避免密钥被转发到其他主机；遇到重定向请填写最终 API 地址。
+- 插件沿用 ComfyUI 的访问边界。若暴露到公网，请自行配置反向代理认证与 HTTPS。
 
-## API surface
+默认限制：单次翻译 8000 字符，最多 500 个模板、2000 条提示词词条。
 
-All routes live under `/promptlingo`:
+## 开发与测试
 
-| Method | Route | Purpose |
-| --- | --- | --- |
-| `GET` | `/bootstrap` | Load public settings, providers, templates, prompt terms and limits. |
-| `GET`, `PUT` | `/settings` | Read sanitized settings or save the active provider/model/key/default target. |
-| `POST` | `/translate` | Translate a prompt with the active provider. |
-| `POST` | `/rewrite` | Rewrite a prompt from a natural-language edit instruction. |
-| CRUD | `/templates`, `/templates/{id}` | Manage whole-prompt templates. |
-| CRUD | `/phrases`, `/phrases/{id}` | Manage prompt terms and custom category labels. |
+无需构建步骤，`web/index.js` 是 ComfyUI 自动加载的扩展入口，`promptlingo/` 是 Python 后端。
 
-`/translate` accepts prompts up to 8,000 characters. `/rewrite` accepts prompts up to 8,000 characters and instructions up to 2,000 characters. Errors use `{ "ok": false, "error": { "code", "message" } }`. User-controlled text is rendered with `textContent`.
-
-## Compatibility and quality
-
-- Classic canvas nodes and Vue nodes (`Comfy.VueNodes.Enabled = true`)
-- ComfyUI `0.42.1` / frontend `1.55.18` verified on Windows
-- **44 Python tests** covering storage, seeding, migration, provider adapters, errors, routes and AI rewriting
-- **10 JavaScript tests** covering prompt insertion, repeated comma chaining, search helpers and target contracts
-- End-to-end browser checks for translation, Undo, AI rewriting, conflict handling, rate-limit errors, templates, insertion, custom categories, initial seeding, panel scrolling and settings flows
-
-## Development
-
-```bash
-# Python tests (aiohttp is the only non-stdlib test dependency)
+```powershell
+# Python 单元与接口测试
 python -m unittest discover -s tests -t . -v
 
-# JavaScript tests and syntax checks
+# JavaScript 纯函数测试与语法检查
 npm test
 npm run check
 ```
 
-The tests use temporary directories and a local mock HTTP provider. They never call a paid API or touch real ComfyUI user data.
+测试只使用临时目录和本地 mock HTTP 服务，不会调用真实翻译 API。当前通过 44 个 Python 测试与 10 个 JavaScript 测试，并在真实 ComfyUI 隔离实例中验证：
+
+- 全新环境下自动出现 210 条初始提示词和 14 个分类，全部一词一表达、中文词与英文表达均无重复；扩展只有 **模板 / 提示词 / API 设置** 三栏。
+- 初始的「橘猫 → orange cat」「微笑 → smiling」等可直接插入；历史用户已有的同名词条和分类不会被覆盖。
+- 添加足够多词条后滚动扩展列表，连续等待多帧后 `scrollTop` 保持不变，不再自动回到顶部。
+- 点击词条只把对应表达插入当前提示词，已有内容保留；初始词条可编辑分类、删除经过二次确认并从列表和持久化文件中移除，重启后不会重新出现。
+- 连续点击多个词条时扩展面板不关闭，输入框按 `, ` 依次追加；模板的「插入」同样保持面板打开。
+- 经典画布与 Vue 节点模式下，灰色「翻译」只点一次就进入「译中」，不打开菜单，译文同步节点并可撤销；三横线图标正常展开面板。
+- 「AI 修改」位于「翻译」与三横线菜单之间，三个按钮都是同款灰色；点开后输入中文修改指令，模拟模型返回后直接替换整段提示词、同步节点并可撤销，后端请求包含原提示词和修改要求，没有混入翻译指令。
+- AI 修改空指令校验、限流错误保留输入与原提示词、请求期间继续编辑触发专用的 AI 冲突确认框、设置窗口在后台保留修改面板均验证通过。
+- API 设置、密钥掩码、三种服务协议、模板保存/应用、固定表达注入和错误处理回归通过。
+
+后端路由挂在 `/promptlingo`：`GET /bootstrap`、`GET/PUT /settings`、`POST /translate`、`POST /rewrite`，以及 `/templates`、`/phrases` 的增删改查。为兼容已有数据，提示词词条的接口与文件名继续使用 `phrases`，界面统一称为「提示词」。`/rewrite` 最多接受 8000 字符的原提示词与 2000 字符的修改要求。
+
+## 目录
 
 ```text
 promptlingo/
-├─ providers.py    # provider presets
-├─ prompts.py      # translation and AI rewrite instructions
-├─ translator.py   # OpenAI-compatible / Anthropic / Gemini adapters
-├─ seed_prompts.py # 210 starter terms in 14 categories
-├─ store.py        # atomic local persistence and one-time seeding
-├─ routes.py       # aiohttp routes
+├─ providers.py    # 服务预设
+├─ prompts.py      # 翻译目标、翻译约束与 AI 修改指令
+├─ translator.py   # 翻译 / AI 重写与 OpenAI 兼容、Anthropic、Gemini 适配
+├─ seed_prompts.py # 210 条初始一词一表达词库（14 类）
+├─ store.py        # 设置、密钥、默认目标、模板、提示词持久化与一次性初始化
+├─ routes.py       # aiohttp 接口
 └─ errors.py
 web/
-├─ index.js        # ComfyUI extension entry
+├─ index.js        # ComfyUI 扩展入口
 └─ lib/
-   ├─ app.js        # button layout, translation, AI editor orchestration, popovers
-   ├─ aiEdit.js     # AI instruction panel
-   ├─ panel.js      # templates / prompt terms / API tab
-   ├─ settings.js   # provider settings dialog
+   ├─ app.js        # 按钮定位、翻译、AI 修改调度、扩展展开与冲突确认
+   ├─ aiEdit.js     # AI 修改指令面板
+   ├─ panel.js      # 模板 / 个人提示词 / API 设置面板
+   ├─ settings.js   # API 与默认目标设置窗口
    └─ …
-tests/              # Python and Node tests
-docs/               # screenshots and banner assets
+tests/              # Python 与 Node 测试
+docs/screenshots/   # 本机隔离实例的实际界面截图
 ```
-
-Contributions are welcome — open an issue with a concrete workflow or bug, or send a focused pull request. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
-
-## Support the project
-
-If PromptLingo saves you a few minutes every time you write a prompt, **consider giving the repository a ⭐**. Stars help more ComfyUI users discover the project and make it easier to keep improving.
-
-[⭐ Star ComfyUI-PromptLingo](https://github.com/infranous-oss/ComfyUI-PromptLingo/stargazers) · [🐛 Report an issue](https://github.com/infranous-oss/ComfyUI-PromptLingo/issues) · [💡 Request a feature](https://github.com/infranous-oss/ComfyUI-PromptLingo/issues/new/choose)
 
 ## License
 
-[MIT](LICENSE) © 2026 PromptLingo contributors
+[MIT](LICENSE)

@@ -35,7 +35,7 @@ For UI changes, load the repository through a ComfyUI `custom_nodes` directory, 
 - Keep API keys backend-only. Never log request headers, raw keys or unsanitized provider errors.
 - Render user-controlled strings with `textContent`, never interpolated HTML.
 - Include a screenshot or short recording for visible UI changes.
-- Update `README.md` and, when terminology or usage changes, `README.zh-CN.md`.
+- Update the Chinese-first `README.md`; keep the secondary English translation `README.en.md` in sync when usage or terminology changes.
 - Run the test commands above before pushing.
 
 ## Adding a provider preset
